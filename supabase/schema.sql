@@ -26,3 +26,8 @@ with (security_invoker = true) as
 select min(ville) as ville, ville_cle, count(*)::int as total
 from public.preinscriptions
 group by ville_cle;
+
+-- Accès du serveur (clé secrète / service_role). Nécessaire sur les projets Supabase récents.
+grant select, insert on public.preinscriptions to service_role;
+grant select on public.stats_villes to service_role;
+grant usage, select on all sequences in schema public to service_role;
