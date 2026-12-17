@@ -1,36 +1,35 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# SPORTDATE.fr
 
-## Getting Started
+Site de SPORTDATE.fr — la communauté multisport des sportifs majeurs et célibataires.
+« Le sport nous rassemble. La rencontre nous rapproche. »
 
-First, run the development server:
+## Étape 1 : site vitrine et préinscriptions
+
+- Page d'accueil avec le logo officiel et la présentation des deux univers (communauté sportive, mode Rencontre facultatif).
+- Formulaire de préinscription ouvert à toute la France : email, prénom (facultatif), ville, code postal, sports, intentions, souhait d'organiser des sorties, déclaration 18+ et célibataire, consentement RGPD.
+- Tableau « ouverture ville par ville » : nombre de préinscrits par ville, seuil d'ouverture à 150 (`src/lib/constants.ts`). Une ville n'apparaît qu'à partir de 5 inscrits.
+- Page `/confidentialite` (brouillon à faire valider par un juriste).
+
+Stack : Next.js 16 (App Router, TypeScript, Tailwind CSS 4), Supabase (PostgreSQL, région UE).
+
+## Démarrer en local
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Sans variables Supabase, les préinscriptions sont enregistrées dans `.data/preinscriptions.json` (développement uniquement).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Mise en ligne
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. Créer un projet Supabase en **région UE** (Francfort ou Paris).
+2. Dans l'éditeur SQL, exécuter `supabase/schema.sql`.
+3. Importer ce dépôt dans Vercel, définir `SUPABASE_URL` et `SUPABASE_SERVICE_ROLE_KEY` (voir `.env.example`), région de fonction `cdg1` (Paris).
+4. Brancher le domaine `sportdate.fr` dans Vercel (Settings > Domains) et mettre à jour les DNS chez le registraire.
 
-## Learn More
+La clé `service_role` reste côté serveur uniquement ; la table est protégée par RLS sans politique publique.
 
-To learn more about Next.js, take a look at the following resources:
+## Exporter les préinscriptions
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Supabase > Table Editor > `preinscriptions` > Export CSV.

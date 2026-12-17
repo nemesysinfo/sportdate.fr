@@ -1,0 +1,28 @@
+-- SPORTDATE.fr : préinscriptions (à exécuter dans l'éditeur SQL Supabase, projet en région UE).
+
+create table if not exists public.preinscriptions (
+  id               bigint generated always as identity primary key,
+  email            text not null,
+  prenom           text,
+  ville            text not null,
+  ville_cle        text not null,
+  code_postal      text not null,
+  sports           text[] not null,
+  intentions       text[] not null,
+  organisateur     boolean not null default false,
+  consentement_at  timestamptz not null,
+  created_at       timestamptz not null default now()
+);
+
+create unique index if not exists preinscriptions_email_unique on public.preinscriptions (lower(email));
+create index if not exists preinscriptions_ville_cle on public.preinscriptions (ville_cle);
+
+-- Aucun accès public direct : seul le serveur (clé service_role) lit et écrit.
+alter table public.preinscriptions enable row level security;
+
+-- Compteurs par ville, sans donnée individuelle.
+create or replace view public.stats_villes
+with (security_invoker = true) as
+select min(ville) as ville, ville_cle, count(*)::int as total
+from public.preinscriptions
+group by ville_cle;

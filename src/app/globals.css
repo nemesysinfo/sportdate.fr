@@ -1,26 +1,36 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-marine: #0b2a63;
+  --color-marine-clair: #1d4596;
+  --color-orange: #f26b1d;
+  --color-rouge: #e63228;
+  --color-vert: #6cc24a;
+  --color-creme: #fff8f2;
+  --font-sans: var(--font-montserrat), system-ui, sans-serif;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: #ffffff;
+  color: var(--color-marine);
+  font-family: var(--font-sans);
+}
+
+.degrade-sd {
+  background-image: linear-gradient(120deg, var(--color-orange), var(--color-rouge));
+}
+
+@layer components {
+  .champ {
+    @apply mt-1 w-full rounded-xl border border-marine/20 bg-white px-4 py-3 text-marine outline-none focus:border-orange focus:ring-2 focus:ring-orange/30;
+  }
+  .puce > span {
+    @apply inline-block cursor-pointer select-none rounded-full border border-marine/20 px-4 py-2 text-sm font-semibold transition hover:border-orange;
+  }
+  .puce > input:checked + span {
+    @apply border-transparent bg-marine text-white;
+  }
+  .puce > input:focus-visible + span {
+    @apply ring-2 ring-orange;
+  }
 }
