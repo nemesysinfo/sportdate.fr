@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import Image from "next/image";
 import FormulairePreinscription from "@/components/FormulairePreinscription";
 import TableauVilles from "@/components/TableauVilles";
+import BandeauPhoto from "@/components/BandeauPhoto";
 
 const etapes = [
   { titre: "Je crée mon profil sportif", texte: "Vos sports, votre niveau, vos disponibilités. Licencié ou non, tout le monde est bienvenu." },
@@ -19,40 +20,39 @@ const engagements = [
 export default function Accueil() {
   return (
     <main className="flex-1">
-      <header className="relative h-[300px] overflow-hidden sm:h-[420px] lg:h-[520px]">
-        <Image
-          src="/banniere.webp"
-          alt="Un groupe de sportifs souriants court ensemble dans un parc au coucher du soleil"
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover object-[right_40%] sm:object-[center_40%]"
-        />
-        <div className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-marine/60 to-transparent" />
-        <div className="relative mx-auto flex max-w-6xl items-center justify-between gap-3 px-5 py-4">
-          <span className="rounded-2xl bg-white/95 px-3 py-2 shadow-lg">
-            <Image src="/logo.webp" alt="SPORTDATE.fr" width={240} height={60} priority className="h-auto w-36 sm:w-52" />
-          </span>
-          <a href="#preinscription" className="shrink-0 rounded-full bg-orange px-5 py-2 text-sm font-bold text-white shadow-lg hover:bg-rouge">
+      <header className="sticky top-0 z-20 border-b border-marine/10 bg-white/95 backdrop-blur">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-5 py-2.5">
+          <Image src="/logo.webp" alt="SPORTDATE.fr" width={240} height={60} priority className="h-auto w-32 sm:w-44" />
+          <a href="#preinscription" className="shrink-0 rounded-full bg-orange px-5 py-2 text-sm font-bold text-white shadow hover:bg-rouge">
             Me préinscrire
           </a>
         </div>
       </header>
 
+      <BandeauPhoto />
+
       <section className="bg-creme">
-        <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 lg:grid-cols-2 lg:items-center lg:py-20">
+        <div className="mx-auto grid max-w-6xl gap-10 px-5 py-7 sm:py-14 lg:grid-cols-2 lg:items-center lg:py-20">
           <div>
             <p className="inline-block rounded-full bg-vert/15 px-4 py-1 text-sm font-bold text-marine">Bientôt dans toute la France</p>
-            <h1 className="mt-5 text-4xl font-extrabold leading-tight sm:text-5xl">
+            <h1 className="mt-3 text-[1.7rem] font-extrabold leading-tight sm:mt-5 sm:text-5xl">
               Le sport nous rassemble.
               <br />
               <span className="bg-gradient-to-r from-orange to-rouge bg-clip-text text-transparent">La rencontre nous rapproche.</span>
             </h1>
-            <p className="mt-6 max-w-xl text-lg text-marine/80">
+            <p className="mt-4 max-w-xl text-base text-marine/80 sm:mt-6 sm:text-lg">
               SPORTDATE.fr est la communauté multisport des sportifs <strong>majeurs et célibataires</strong>, licenciés ou non.
-              Trouvez des partenaires de pratique, des amis et, si vous le souhaitez, une relation amoureuse.
+              Trouvez des partenaires de sport, créez de nouvelles amitiés et, si vous le souhaitez, rencontrez quelqu&apos;un qui
+              partage votre passion.
             </p>
-            <ul className="mt-8 grid gap-3 sm:grid-cols-2">
+            <p className="mt-3 font-bold text-marine">Tous les sports. Tous les niveaux. De vraies rencontres.</p>
+            <div className="mt-6 flex flex-col items-start gap-2 sm:flex-row sm:items-center sm:gap-4">
+              <a href="#preinscription" className="degrade-sd rounded-full px-6 py-3.5 text-base font-extrabold text-white shadow-lg transition hover:brightness-110">
+                Me préinscrire gratuitement
+              </a>
+              <span className="text-sm text-marine/70">Sans engagement, 1 minute.</span>
+            </div>
+            <ul className="mt-7 grid gap-3 sm:mt-8 sm:grid-cols-2">
               {engagements.map((e) => (
                 <li key={e} className="flex items-start gap-2 text-sm font-semibold">
                   <span className="mt-0.5 text-vert">✓</span> {e}

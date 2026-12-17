@@ -26,6 +26,9 @@ export const INTENTIONS = [
 /** Nombre de préinscrits à partir duquel les sorties s'ouvrent dans une ville. */
 export const SEUIL_OUVERTURE_VILLE = 150;
 
+/** Le nombre total de préinscrits n'est affiché qu'à partir de ce seuil (pas de compteur à zéro). */
+export const MIN_AFFICHAGE_TOTAL = 50;
+
 /** En dessous de ce nombre, une ville n'est pas affichée publiquement (anonymat). */
 export const MIN_AFFICHAGE_VILLE = 5;
 
