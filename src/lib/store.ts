@@ -44,7 +44,7 @@ export async function enregistrer(p: Preinscription): Promise<boolean> {
     const { error } = await db.from("preinscriptions").insert(p);
     if (!error) return true;
     if (error.code === "23505") return false; // email déjà présent
-    throw new Error(`Supabase: ${error.message}`);
+    throw new Error(`Supabase insert: ${error.code} ${error.message}`);
   }
   if (process.env.NODE_ENV === "production") {
     throw new Error("SUPABASE_URL et SUPABASE_SERVICE_ROLE_KEY sont requis en production.");
@@ -65,7 +65,7 @@ export async function statsVilles(): Promise<{ villes: StatVille[]; total: numbe
       db.from("stats_villes").select("ville, total").gte("total", MIN_AFFICHAGE_VILLE).order("total", { ascending: false }).limit(12),
       db.from("preinscriptions").select("*", { count: "exact", head: true }),
     ]);
-    if (error) throw new Error(`Supabase: ${error.message}`);
+    if (error) throw new Error(`Supabase stats: ${error.code} ${error.message} ${error.hint ?? ""}`);
     return { villes: (data ?? []) as StatVille[], total: count ?? 0 };
   }
   const toutes = await lireLocal();

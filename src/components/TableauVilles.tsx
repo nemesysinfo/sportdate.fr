@@ -4,7 +4,15 @@ import { statsVilles } from "@/lib/store";
 
 export default async function TableauVilles() {
   await io();
-  const { villes, total } = await statsVilles();
+  let stats: Awaited<ReturnType<typeof statsVilles>> | null = null;
+  try {
+    stats = await statsVilles();
+  } catch (e) {
+    // Le compteur ne doit jamais empêcher l'affichage de la page.
+    console.error("[TableauVilles]", e);
+  }
+  if (!stats) return <TableauIndisponible />;
+  const { villes, total } = stats;
 
   return (
     <div className="rounded-3xl bg-marine p-6 text-white shadow-xl sm:p-8">
@@ -41,6 +49,16 @@ export default async function TableauVilles() {
           })}
         </ul>
       )}
+    </div>
+  );
+}
+
+function TableauIndisponible() {
+  return (
+    <div className="rounded-3xl bg-marine p-6 text-white shadow-xl sm:p-8">
+      <p className="text-sm font-semibold uppercase tracking-widest text-vert">Ouverture ville par ville</p>
+      <p className="mt-3 text-2xl font-extrabold">Les sorties ouvrent dès {SEUIL_OUVERTURE_VILLE} préinscrits dans votre ville.</p>
+      <p className="mt-2 text-sm text-white/70">Préinscrivez-vous pour faire décoller la vôtre !</p>
     </div>
   );
 }
