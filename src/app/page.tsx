@@ -87,7 +87,10 @@ export default function Accueil() {
       <footer className="border-t border-marine/10">
         <div className="mx-auto flex max-w-6xl flex-col gap-2 px-5 py-8 text-sm text-marine/60 sm:flex-row sm:justify-between">
           <p>© SPORTDATE.fr</p>
-          <a href="/confidentialite" className="hover:underline">Confidentialité</a>
+          <div className="flex gap-6">
+            <a href="mailto:contact@sportdate.fr" className="hover:underline">contact@sportdate.fr</a>
+            <a href="/confidentialite" className="hover:underline">Confidentialité</a>
+          </div>
         </div>
       </footer>
     </main>
