@@ -1,7 +1,9 @@
 // Diagnostic temporaire de la connexion Supabase (ne révèle aucune clé). À supprimer.
 import { createClient } from "@supabase/supabase-js";
+import { io } from "next/cache";
 
 export async function GET() {
+  await io();
   const url = process.env.SUPABASE_URL ?? "";
   const key = process.env.SUPABASE_SERVICE_ROLE_KEY ?? "";
   const typeCle = !key
