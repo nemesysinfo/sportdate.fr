@@ -18,8 +18,12 @@ export async function GET() {
   let resultat: unknown = null;
   try {
     const db = createClient(url, key, { auth: { persistSession: false } });
-    const { error, count } = await db.from("preinscriptions").select("*", { count: "exact", head: true });
-    resultat = error ? { code: error.code, message: error.message, hint: error.hint } : { ok: true, count };
+    const a = await db.from("preinscriptions").select("id").limit(1);
+    const b = await db.from("stats_villes").select("ville, total").limit(1);
+    resultat = {
+      table: a.error ? { status: a.status, code: a.error.code, message: a.error.message, details: a.error.details } : { ok: true },
+      vue: b.error ? { status: b.status, code: b.error.code, message: b.error.message } : { ok: true },
+    };
   } catch (e) {
     resultat = { exception: String(e) };
   }
