@@ -18,7 +18,7 @@ export default async function TableauVilles() {
     <div className="rounded-3xl bg-marine p-6 text-white shadow-xl sm:p-8">
       <p className="text-sm font-semibold uppercase tracking-widest text-vert">Ouverture ville par ville</p>
       <p className="mt-2 text-4xl font-extrabold">
-        {total.toLocaleString("fr-FR")} <span className="text-lg font-semibold text-white/70">préinscrits en France</span>
+        {total.toLocaleString("fr-FR")} <span className="text-lg font-semibold text-white/70">{total > 1 ? "préinscrits" : "préinscrit"} en France</span>
       </p>
       <p className="mt-2 text-sm text-white/70">
         Les sorties ouvrent dans une ville dès {SEUIL_OUVERTURE_VILLE} préinscrits, pour que vous trouviez du monde dès le premier jour.
