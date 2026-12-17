@@ -26,7 +26,7 @@ export default function Accueil() {
           fill
           priority
           sizes="100vw"
-          className="object-cover object-[center_40%]"
+          className="object-cover object-[right_40%] sm:object-[center_40%]"
         />
         <div className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-marine/60 to-transparent" />
         <div className="relative mx-auto flex max-w-6xl items-center justify-between gap-3 px-5 py-4">
