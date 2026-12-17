@@ -30,6 +30,11 @@ Sans variables Supabase, les préinscriptions sont enregistrées dans `.data/pre
 
 La clé `service_role` reste côté serveur uniquement ; la table est protégée par RLS sans politique publique.
 
+## Production
+
+- Vercel : projet `sportdate-fr` (équipe NemesyS Info), déploiement automatique à chaque push sur `main`. URL : https://sportdate-fr.vercel.app
+- Supabase : projet SPORTDATE.fr (région eu-west-2, Londres).
+
 ## Exporter les préinscriptions
 
 Supabase > Table Editor > `preinscriptions` > Export CSV.
