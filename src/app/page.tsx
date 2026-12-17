@@ -19,11 +19,24 @@ const engagements = [
 export default function Accueil() {
   return (
     <main className="flex-1">
-      <header className="mx-auto flex max-w-6xl items-center justify-between px-5 py-5">
-        <Image src="/logo.webp" alt="SPORTDATE.fr" width={240} height={60} priority className="h-auto w-48 sm:w-60" />
-        <a href="#preinscription" className="rounded-full bg-marine px-5 py-2 text-sm font-bold text-white hover:bg-marine-clair">
-          Me préinscrire
-        </a>
+      <header className="relative h-[300px] overflow-hidden sm:h-[420px] lg:h-[520px]">
+        <Image
+          src="/banniere.webp"
+          alt="Un groupe de sportifs souriants court ensemble dans un parc au coucher du soleil"
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover object-[center_40%]"
+        />
+        <div className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-marine/60 to-transparent" />
+        <div className="relative mx-auto flex max-w-6xl items-center justify-between gap-3 px-5 py-4">
+          <span className="rounded-2xl bg-white/95 px-3 py-2 shadow-lg">
+            <Image src="/logo.webp" alt="SPORTDATE.fr" width={240} height={60} priority className="h-auto w-36 sm:w-52" />
+          </span>
+          <a href="#preinscription" className="shrink-0 rounded-full bg-orange px-5 py-2 text-sm font-bold text-white shadow-lg hover:bg-rouge">
+            Me préinscrire
+          </a>
+        </div>
       </header>
 
       <section className="bg-creme">
