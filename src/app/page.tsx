@@ -3,6 +3,7 @@ import Image from "next/image";
 import FormulairePreinscription from "@/components/FormulairePreinscription";
 import TableauVilles from "@/components/TableauVilles";
 import BandeauPhoto from "@/components/BandeauPhoto";
+import { FAQ } from "@/lib/faq";
 
 const etapes = [
   { titre: "Je crée mon profil sportif", texte: "Vos sports, votre niveau, vos disponibilités. Licencié ou non, tout le monde est bienvenu." },
@@ -79,6 +80,33 @@ export default function Accueil() {
         </div>
       </section>
 
+      <section className="bg-marine text-white">
+        <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-16 md:grid-cols-2">
+          <div>
+            <p className="text-sm font-semibold uppercase tracking-widest text-vert">Le manifeste</p>
+            <h2 className="mt-3 text-3xl font-extrabold">Et si tout commençait par le sport ?</h2>
+            <p className="mt-4 text-white/80">
+              Ici, on ne fait pas défiler des profils : on se retrouve pour courir, jouer, grimper ou marcher ensemble. Et parfois, un
+              peu plus.
+            </p>
+            <p className="mt-4 text-sm text-white/60">Film de 30 secondes, sous-titré. Les personnes à l&apos;écran sont des images créées pour ce film.</p>
+          </div>
+          <video
+            controls
+            playsInline
+            preload="none"
+            poster="/manifeste/couverture.webp"
+            width={720}
+            height={1280}
+            className="mx-auto aspect-[9/16] w-full max-w-[300px] rounded-3xl bg-black shadow-2xl"
+          >
+            <source src="/manifeste/manifeste.mp4" type="video/mp4" />
+            <track kind="captions" src="/manifeste/sous-titres.vtt" srcLang="fr" label="Français" default />
+            Votre navigateur ne lit pas cette vidéo.
+          </video>
+        </div>
+      </section>
+
       <section id="preinscription" className="bg-creme">
         <div className="mx-auto grid max-w-6xl gap-10 px-5 py-16 lg:grid-cols-5">
           <div className="lg:col-span-2">
@@ -97,11 +125,37 @@ export default function Accueil() {
         </div>
       </section>
 
+      <section id="faq" className="mx-auto max-w-3xl px-5 py-16">
+        <h2 className="text-center text-3xl font-extrabold">Questions fréquentes</h2>
+        <div className="mt-8 divide-y divide-marine/10 rounded-3xl border border-marine/10">
+          {FAQ.map((f) => (
+            <details key={f.q} className="group px-6 py-4">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-bold">
+                {f.q}
+                <span className="text-xl text-orange transition group-open:rotate-45">+</span>
+              </summary>
+              <p className="mt-3 text-marine/80">{f.r}</p>
+            </details>
+          ))}
+        </div>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "FAQPage",
+              mainEntity: FAQ.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.r } })),
+            }),
+          }}
+        />
+      </section>
+
       <footer className="border-t border-marine/10">
         <div className="mx-auto flex max-w-6xl flex-col gap-2 px-5 py-8 text-sm text-marine/60 sm:flex-row sm:justify-between">
           <p>© SPORTDATE.fr</p>
           <div className="flex gap-6">
             <a href="mailto:contact@sportdate.fr" className="hover:underline">contact@sportdate.fr</a>
+            <a href="#faq" className="hover:underline">FAQ</a>
             <a href="/confidentialite" className="hover:underline">Confidentialité</a>
           </div>
         </div>

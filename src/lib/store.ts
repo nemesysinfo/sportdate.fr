@@ -16,6 +16,8 @@ export type Preinscription = {
   consentement_at: string;
 };
 
+type Enregistree = Preinscription & { jeton: string; confirme_at: string | null };
+
 export type StatVille = { ville: string; total: number };
 
 let client: SupabaseClient | null | undefined;
@@ -29,7 +31,7 @@ function supabase(): SupabaseClient | null {
 
 // Stockage local de secours (développement uniquement, sans Supabase configuré).
 const FICHIER_LOCAL = path.join(process.cwd(), ".data", "preinscriptions.json");
-async function lireLocal(): Promise<Preinscription[]> {
+async function lireLocal(): Promise<Enregistree[]> {
   try {
     return JSON.parse(await fs.readFile(FICHIER_LOCAL, "utf8"));
   } catch {
@@ -37,24 +39,82 @@ async function lireLocal(): Promise<Preinscription[]> {
   }
 }
 
-/** Enregistre une préinscription. Renvoie false si l'email était déjà inscrit. */
-export async function enregistrer(p: Preinscription): Promise<boolean> {
-  const db = supabase();
-  if (db) {
-    const { error } = await db.from("preinscriptions").insert(p);
-    if (!error) return true;
-    if (error.code === "23505") return false; // email déjà présent
-    throw new Error(`Supabase insert: ${error.code} ${error.message}`);
-  }
+async function ecrireLocal(toutes: Enregistree[]) {
+  await fs.mkdir(path.dirname(FICHIER_LOCAL), { recursive: true });
+  await fs.writeFile(FICHIER_LOCAL, JSON.stringify(toutes, null, 2));
+}
+
+function exigerSupabaseEnProduction() {
   if (process.env.NODE_ENV === "production") {
     throw new Error("SUPABASE_URL et SUPABASE_SERVICE_ROLE_KEY sont requis en production.");
   }
+}
+
+/**
+ * Enregistre une préinscription.
+ * Renvoie le jeton personnel (lien de confirmation et de désinscription),
+ * ou null si l'email était déjà inscrit.
+ */
+export async function enregistrer(p: Preinscription): Promise<string | null> {
+  const db = supabase();
+  if (db) {
+    const { data, error } = await db.from("preinscriptions").insert(p).select("jeton").single();
+    if (!error) return (data as { jeton: string }).jeton;
+    if (error.code === "23505") return null; // email déjà présent
+    throw new Error(`Supabase insert: ${error.code} ${error.message}`);
+  }
+  exigerSupabaseEnProduction();
   const toutes = await lireLocal();
-  if (toutes.some((x) => x.email === p.email)) return false;
-  toutes.push(p);
-  await fs.mkdir(path.dirname(FICHIER_LOCAL), { recursive: true });
-  await fs.writeFile(FICHIER_LOCAL, JSON.stringify(toutes, null, 2));
-  return true;
+  if (toutes.some((x) => x.email === p.email)) return null;
+  const jeton = crypto.randomUUID();
+  toutes.push({ ...p, jeton, confirme_at: null });
+  await ecrireLocal(toutes);
+  return jeton;
+}
+
+const JETON = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+/** Confirme l'adresse email liée au jeton. Renvoie la ville, ou null si le jeton est inconnu. */
+export async function confirmer(jeton: string): Promise<string | null> {
+  if (!JETON.test(jeton)) return null;
+  const db = supabase();
+  if (db) {
+    const { data, error } = await db
+      .from("preinscriptions")
+      .select("id, ville, confirme_at")
+      .eq("jeton", jeton)
+      .maybeSingle();
+    if (error) throw new Error(`Supabase confirmer: ${error.code} ${error.message}`);
+    if (!data) return null;
+    if (!data.confirme_at) {
+      const maj = await db.from("preinscriptions").update({ confirme_at: new Date().toISOString() }).eq("id", data.id);
+      if (maj.error) throw new Error(`Supabase confirmer: ${maj.error.code} ${maj.error.message}`);
+    }
+    return data.ville as string;
+  }
+  exigerSupabaseEnProduction();
+  const toutes = await lireLocal();
+  const p = toutes.find((x) => x.jeton === jeton);
+  if (!p) return null;
+  p.confirme_at ??= new Date().toISOString();
+  await ecrireLocal(toutes);
+  return p.ville;
+}
+
+/** Supprime définitivement la préinscription liée au jeton. Renvoie false si le jeton est inconnu. */
+export async function desinscrire(jeton: string): Promise<boolean> {
+  if (!JETON.test(jeton)) return false;
+  const db = supabase();
+  if (db) {
+    const { data, error } = await db.from("preinscriptions").delete().eq("jeton", jeton).select("id");
+    if (error) throw new Error(`Supabase désinscrire: ${error.code} ${error.message}`);
+    return (data ?? []).length > 0;
+  }
+  exigerSupabaseEnProduction();
+  const toutes = await lireLocal();
+  const restantes = toutes.filter((x) => x.jeton !== jeton);
+  await ecrireLocal(restantes);
+  return restantes.length < toutes.length;
 }
 
 /** Nombre de préinscrits par ville (villes sous le seuil d'anonymat exclues). */

@@ -3,12 +3,13 @@
 import { z } from "zod";
 import { revalidatePath } from "next/cache";
 import { INTENTIONS, SPORTS } from "@/lib/constants";
-import { enregistrer } from "@/lib/store";
+import { desinscrire, enregistrer } from "@/lib/store";
+import { envoyerConfirmation } from "@/lib/email";
 import { cleVille, formatVille } from "@/lib/ville";
 
 export type EtatFormulaire =
   | { statut: "initial" }
-  | { statut: "ok"; dejaInscrit: boolean; ville: string }
+  | { statut: "ok"; dejaInscrit: boolean; ville: string; emailEnvoye?: boolean }
   | { statut: "erreur"; message: string; champs?: Record<string, string> };
 
 const schema = z.object({
@@ -51,7 +52,7 @@ export async function preinscrire(_prev: EtatFormulaire, formData: FormData): Pr
   const d = parsed.data;
   const ville = formatVille(d.ville);
   try {
-    const nouveau = await enregistrer({
+    const jeton = await enregistrer({
       email: d.email,
       prenom: d.prenom || null,
       ville,
@@ -63,9 +64,23 @@ export async function preinscrire(_prev: EtatFormulaire, formData: FormData): Pr
       consentement_at: new Date().toISOString(),
     });
     revalidatePath("/");
-    return { statut: "ok", dejaInscrit: !nouveau, ville };
+    const emailEnvoye = jeton ? await envoyerConfirmation({ email: d.email, prenom: d.prenom || null, ville, jeton }) : false;
+    return { statut: "ok", dejaInscrit: !jeton, ville, emailEnvoye };
   } catch (e) {
     console.error(e);
     return { statut: "erreur", message: "Une erreur est survenue. Réessayez dans quelques instants." };
+  }
+}
+
+export type EtatDesinscription = { statut: "initial" | "ok" | "inconnu" | "erreur" };
+
+export async function supprimerPreinscription(_prev: EtatDesinscription, formData: FormData): Promise<EtatDesinscription> {
+  try {
+    const ok = await desinscrire(String(formData.get("jeton") ?? ""));
+    if (ok) revalidatePath("/");
+    return { statut: ok ? "ok" : "inconnu" };
+  } catch (e) {
+    console.error(e);
+    return { statut: "erreur" };
   }
 }
