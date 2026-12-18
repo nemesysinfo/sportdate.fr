@@ -27,6 +27,11 @@ export default function FormulairePreinscription() {
             : "Nous vous préviendrons dès l'ouverture."}{" "}
           Parlez-en à vos partenaires d&apos;entraînement : plus votre ville compte d&apos;inscrits, plus vite elle ouvre.
         </p>
+        {etat.emailEnvoye && (
+          <p className="mt-4 rounded-xl bg-vert/15 px-4 py-3 text-sm font-semibold">
+            📩 Un e-mail de confirmation vient de vous être envoyé. Pensez à vérifier vos courriers indésirables.
+          </p>
+        )}
       </div>
     );
   }
