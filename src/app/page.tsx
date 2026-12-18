@@ -83,25 +83,25 @@ export default function Accueil() {
       <section className="bg-marine text-white">
         <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-16 md:grid-cols-2">
           <div>
-            <p className="text-sm font-semibold uppercase tracking-widest text-vert">Le manifeste</p>
-            <h2 className="mt-3 text-3xl font-extrabold">Et si tout commençait par le sport ?</h2>
+            <p className="text-sm font-semibold uppercase tracking-widest text-vert">En vidéo</p>
+            <h2 className="mt-3 text-3xl font-extrabold">Courir. Jouer. Danser. Et se rencontrer.</h2>
             <p className="mt-4 text-white/80">
               Ici, on ne fait pas défiler des profils : on se retrouve pour courir, jouer, grimper ou marcher ensemble. Et parfois, un
               peu plus.
             </p>
-            <p className="mt-4 text-sm text-white/60">Film de 30 secondes, sous-titré. Les personnes à l&apos;écran sont des images créées pour ce film.</p>
+            <p className="mt-4 text-sm text-white/60">Film de 24 secondes. Les personnes à l&apos;écran sont des images créées pour ce film.</p>
           </div>
           <video
             controls
             playsInline
             preload="none"
-            poster="/manifeste/couverture.webp"
+            poster="/teaser/couverture-carton.webp"
             width={720}
             height={1280}
             className="mx-auto aspect-[9/16] w-full max-w-[300px] rounded-3xl bg-black shadow-2xl"
           >
-            <source src="/manifeste/manifeste.mp4" type="video/mp4" />
-            <track kind="captions" src="/manifeste/sous-titres.vtt" srcLang="fr" label="Français" default />
+            <source src="/teaser/teaser.mp4" type="video/mp4" />
+            <track kind="captions" src="/teaser/sous-titres.vtt" srcLang="fr" label="Français" />
             Votre navigateur ne lit pas cette vidéo.
           </video>
         </div>
