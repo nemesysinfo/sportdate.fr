@@ -95,7 +95,7 @@ export default function Accueil() {
             controls
             playsInline
             preload="none"
-            poster="/teaser/couverture.webp"
+            poster="/teaser/couverture-carton.webp"
             width={720}
             height={1280}
             className="mx-auto aspect-[9/16] w-full max-w-[300px] rounded-3xl bg-black shadow-2xl"
